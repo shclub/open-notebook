@@ -44,7 +44,7 @@ export function BMADEditorDialog({ open, onOpenChange, methodology, onTemplateSe
   const createBMAD = useCreateBMAD()
   const updateBMAD = useUpdateBMAD()
   const queryClient = useQueryClient()
-  const { data: notebooks } = useNotebooks()
+  const { data: notebooks, isLoading: notebooksLoading } = useNotebooks()
 
   const {
     control,
@@ -267,11 +267,15 @@ export function BMADEditorDialog({ open, onOpenChange, methodology, onTemplateSe
                           </SelectTrigger>
                           <SelectContent>
                             <SelectItem value="">없음</SelectItem>
-                            {notebooks?.map((notebook) => (
-                              <SelectItem key={notebook.id} value={notebook.id}>
-                                {notebook.name}
-                              </SelectItem>
-                            ))}
+                            {notebooksLoading ? (
+                              <SelectItem value="" disabled>로딩 중...</SelectItem>
+                            ) : (
+                              notebooks?.map((notebook) => (
+                                <SelectItem key={notebook.id} value={notebook.id}>
+                                  {notebook.name}
+                                </SelectItem>
+                              ))
+                            )}
                           </SelectContent>
                         </Select>
                       )}
