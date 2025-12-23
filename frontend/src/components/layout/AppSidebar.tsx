@@ -38,6 +38,7 @@ import {
   Plus,
   Wrench,
   Command,
+  Target,
 } from 'lucide-react'
 
 const navigation = [
@@ -65,6 +66,7 @@ const navigation = [
     items: [
       { name: 'Models', href: '/models', icon: Bot },
       { name: 'Transformations', href: '/transformations', icon: Shuffle },
+      { name: 'BMAD', href: '/bmad', icon: Target },
       { name: 'Settings', href: '/settings', icon: Settings },
       { name: 'Advanced', href: '/advanced', icon: Wrench },
     ],

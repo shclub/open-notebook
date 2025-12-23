@@ -422,3 +422,40 @@ class SourceStatusResponse(BaseModel):
 class ErrorResponse(BaseModel):
     error: str
     message: str
+
+
+# BMAD Methodology API models
+class BMADCreate(BaseModel):
+    name: str = Field(..., description="BMAD 방법론 이름")
+    description: str = Field(..., description="BMAD 방법론 설명")
+    build_phase: Optional[str] = Field(None, description="Build 단계 내용")
+    measure_phase: Optional[str] = Field(None, description="Measure 단계 내용")
+    analyze_phase: Optional[str] = Field(None, description="Analyze 단계 내용")
+    deploy_phase: Optional[str] = Field(None, description="Deploy 단계 내용")
+    status: str = Field(default="active", description="방법론 상태 (active, archived)")
+    notebook_id: Optional[str] = Field(None, description="연관된 노트북 ID")
+
+
+class BMADUpdate(BaseModel):
+    name: Optional[str] = Field(None, description="BMAD 방법론 이름")
+    description: Optional[str] = Field(None, description="BMAD 방법론 설명")
+    build_phase: Optional[str] = Field(None, description="Build 단계 내용")
+    measure_phase: Optional[str] = Field(None, description="Measure 단계 내용")
+    analyze_phase: Optional[str] = Field(None, description="Analyze 단계 내용")
+    deploy_phase: Optional[str] = Field(None, description="Deploy 단계 내용")
+    status: Optional[str] = Field(None, description="방법론 상태 (active, archived)")
+    notebook_id: Optional[str] = Field(None, description="연관된 노트북 ID")
+
+
+class BMADResponse(BaseModel):
+    id: str
+    name: str
+    description: str
+    build_phase: Optional[str]
+    measure_phase: Optional[str]
+    analyze_phase: Optional[str]
+    deploy_phase: Optional[str]
+    status: str
+    notebook_id: Optional[str]
+    created: str
+    updated: str

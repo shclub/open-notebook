@@ -1,0 +1,15 @@
+-- BMAD 방법론 테이블 생성
+DEFINE TABLE IF NOT EXISTS bmad_methodology SCHEMAFULL;
+
+DEFINE FIELD IF NOT EXISTS name ON TABLE bmad_methodology TYPE string;
+DEFINE FIELD IF NOT EXISTS description ON TABLE bmad_methodology TYPE string;
+DEFINE FIELD IF NOT EXISTS build_phase ON TABLE bmad_methodology TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS measure_phase ON TABLE bmad_methodology TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS analyze_phase ON TABLE bmad_methodology TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS deploy_phase ON TABLE bmad_methodology TYPE option<string>;
+DEFINE FIELD IF NOT EXISTS status ON TABLE bmad_methodology TYPE string DEFAULT "active";
+DEFINE FIELD IF NOT EXISTS notebook_id ON TABLE bmad_methodology TYPE option<string>;
+
+DEFINE FIELD IF NOT EXISTS created ON bmad_methodology DEFAULT time::now() VALUE $before OR time::now();
+DEFINE FIELD IF NOT EXISTS updated ON bmad_methodology DEFAULT time::now() VALUE time::now();
+
