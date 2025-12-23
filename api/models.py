@@ -427,7 +427,7 @@ class ErrorResponse(BaseModel):
 # BMAD Methodology API models
 class BMADCreate(BaseModel):
     name: str = Field(..., description="BMAD 방법론 이름")
-    description: str = Field(..., description="BMAD 방법론 설명")
+    description: str = Field(default="", description="BMAD 방법론 설명")
     build_phase: Optional[str] = Field(None, description="Build 단계 내용")
     measure_phase: Optional[str] = Field(None, description="Measure 단계 내용")
     analyze_phase: Optional[str] = Field(None, description="Analyze 단계 내용")

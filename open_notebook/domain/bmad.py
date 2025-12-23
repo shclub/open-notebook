@@ -20,7 +20,7 @@ class BMADMethodology(ObjectModel):
     table_name: ClassVar[str] = "bmad_methodology"
     
     name: str = Field(..., description="방법론 이름")
-    description: str = Field(..., description="방법론 설명")
+    description: str = Field(default="", description="방법론 설명")
     
     # BMAD 단계별 필드 (필요에 따라 수정)
     build_phase: Optional[str] = Field(None, description="Build 단계 내용")

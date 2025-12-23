@@ -126,7 +126,7 @@ export function BMADEditorDialog({ open, onOpenChange, methodology, onTemplateSe
         })
         queryClient.invalidateQueries({ queryKey: BMAD_QUERY_KEYS.bmadMethodology(methodology.id) })
       } else {
-        await createBMAD.mutateAsync({
+        const createData = {
           name: data.name,
           description: data.description || '',
           build_phase: data.build_phase || null,
@@ -135,7 +135,9 @@ export function BMADEditorDialog({ open, onOpenChange, methodology, onTemplateSe
           deploy_phase: data.deploy_phase || null,
           status: data.status || 'active',
           notebook_id: data.notebook_id || null,
-        })
+        }
+        console.log('Creating BMAD with data:', createData)
+        await createBMAD.mutateAsync(createData)
       }
 
       reset()

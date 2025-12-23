@@ -42,9 +42,11 @@ export function useCreateBMAD() {
       })
     },
     onError: (error: any) => {
+      console.error('BMAD creation error:', error)
+      const errorMessage = error?.response?.data?.detail || error?.message || 'BMAD 방법론 생성에 실패했습니다'
       toast({
         title: 'Error',
-        description: error?.response?.data?.detail || 'BMAD 방법론 생성에 실패했습니다',
+        description: errorMessage,
         variant: 'destructive',
       })
     },
